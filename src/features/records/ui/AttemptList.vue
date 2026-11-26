@@ -16,6 +16,7 @@ defineEmits<{ open: [item: Attempt] }>();
       <button v-for="item in attempts" :key="item.id" @click="$emit('open',item)">
         <span class="outcome" :class="item.result">{{ item.result === 'success' ? '完攀' : '坠落' }}</span>
         <b>{{ routes.find(route => route.id === item.routeId)?.name ?? item.routeId }}</b>
+        <em v-if="item.reconstruction" class="record-recon-tag">复原候选</em>
         <span>{{ item.moves.length }} 步</span>
         <ChevronRight :size="15" />
       </button>

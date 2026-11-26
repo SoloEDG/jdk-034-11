@@ -54,10 +54,24 @@ export interface MoveRecord extends Preview {
   energyAfter: number;
 }
 
+export interface ReconstructionRecordMeta {
+  caseId: string;
+  candidateId: string;
+  minimumActions: number;
+  entries: Array<{
+    step: number;
+    kind: 'observation' | 'inference' | 'witness';
+    observationId?: string;
+    observationIds?: string[];
+    text: string;
+  }>;
+}
+
 export interface Attempt {
   id: string;
   routeId: string;
   result: 'success' | 'fall';
   moves: MoveRecord[];
   at: number;
+  reconstruction?: ReconstructionRecordMeta;
 }

@@ -20,7 +20,7 @@ const outlines = {
     @click="!locked && $emit('choose', hold.id)" @keydown.enter.prevent="!locked && $emit('choose', hold.id)"
     @keydown.space.prevent="!locked && $emit('choose', hold.id)">
     <circle r="25" fill="transparent" />
-    <circle v-if="finish || state === 'target'" class="hold-ring" r="23" />
+    <circle v-if="finish || state === 'target' || state === 'ambiguous'" class="hold-ring" :class="{ 'ambiguous-ring': state === 'ambiguous' }" r="23" />
     <path class="hold-shape" :transform="'rotate(' + hold.angle + ')'" :d="outlines[hold.kind]" />
     <text y="4" class="hold-number">{{ hold.id }}</text>
     <text v-if="finish" y="-28" class="hold-label">终点</text>

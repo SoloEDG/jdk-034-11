@@ -25,5 +25,17 @@ defineEmits<{ jump: [index: number]; close: [] }>();
       <div><dt>落点支撑余量</dt><dd>{{ frame.landing.margin }}</dd></div>
     </dl>
     <p v-if="frame.failure" class="action-warning" role="status">{{ failures[frame.failure] }}</p>
+    <section v-if="attempt.reconstruction" class="record-provenance" aria-label="复原记录溯源">
+      <h3>动作复原记录</h3>
+      <p>该尝试来自候选 <code>{{ attempt.reconstruction.candidateId }}</code>，最少 {{ attempt.reconstruction.minimumActions }} 步。</p>
+      <ul>
+        <li v-for="(entry, index) in attempt.reconstruction.entries" :key="entry.step + '-' + index" :class="entry.kind">
+          <span class="source-badge" :class="entry.kind">{{ entry.kind === 'observation' ? '原观测' : entry.kind === 'witness' ? '补录目击' : '推断步骤' }}</span>
+          <small>检查点/步骤序号 {{ entry.step }}</small>
+          <small v-if="entry.observationIds?.length">关联观测 {{ entry.observationIds.join('、') }}</small>
+          <span>{{ entry.text }}</span>
+        </li>
+      </ul>
+    </section>
   </section>
 </template>
